@@ -1,0 +1,33 @@
+# The card prints an uptime and live GitHub counters, so it is rebuilt daily.
+# Without this it would be wrong the day after it was committed.
+name: refresh card
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python build_card.py
+      - name: Commit if the card changed
+        run: |
+          if [ -n "$(git status --porcelain -- '*.svg')" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- '*.svg'
+            git commit -m "Refresh profile card"
+            git push
+          else
+            echo "card unchanged"
+          fi
