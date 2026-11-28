@@ -16,6 +16,7 @@ ART_ASP  = 1.45          # character cell is taller than wide
 RAMP     = " .:-=+*#%@"  # low -> high ink density
 COLW     = 42            # right-column width, in characters
 X_ART, X_COL, Y0, LH, W = 24, 404, 40, 15, 900
+SECTION_GAP = 12         # blank space above a named section rule
 
 THEMES = {
     "dark":  dict(bg="#0d1117", stroke="#30363d", art="#8b949e", key="#ffa657",
@@ -102,15 +103,15 @@ def fields(s):
     return [
         ("@", f"{USER}@github"),
         ("#", None),
-        ("OS",                    "Ubuntu, macOS"),
+        ("OS",                    "macOS, Omarchy, Kali"),
         ("Uptime",                uptime()),
         ("Host",                  "Flat Nine"),
         ("Kernel",                "Founder, AI Infrastructure"),
-        ("Shell",                 "Claude Code"),
+        ("Shell",                 "herdr"),
         ("Languages.Programming", "Python, Rust, TypeScript, PHP, SQL"),
         ("Languages.Real",        "Italian, English"),
         ("Instrument",            "Saxophone"),
-        ("Hobbies",               "Jazz, Padel"),
+        ("Hobbies",               "Padel"),
         ("#", "Contact"),
         ("Email",    "mike@flatnine.co"),
         ("LinkedIn", "in/mikerubini"),
@@ -126,7 +127,9 @@ def fields(s):
 
 def build(theme, art, rows):
     t = THEMES[theme]
-    height = Y0 + LH * max(len(art), len(rows) + 2) + 24
+    gaps = sum(1 for k, v in rows if k == "#" and v)
+    col_h = LH * (len(rows) + 2) + SECTION_GAP * gaps
+    height = Y0 + max(LH * len(art), col_h) + 24
     esc = lambda x: html.escape(x, quote=False)
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" '
@@ -139,6 +142,8 @@ def build(theme, art, rows):
                    f'xml:space="preserve">{esc(line)}</text>')
     y = Y0
     for kind, val in rows:
+        if kind == "#" and val:
+            y += SECTION_GAP
         if kind == "@":
             body = f'<tspan fill="{t["head"]}" font-weight="bold">{esc(val)}</tspan>'
         elif kind == "#":
