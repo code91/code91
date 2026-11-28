@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="529" viewBox="0 0 900 529" font-family="Consolas, Menlo, monospace" font-size="13px">
-<rect x="0.5" y="0.5" width="899" height="528" rx="10" fill="#0d1117" stroke="#30363d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="966" height="529" viewBox="0 0 966 529" font-family="Consolas, Menlo, monospace" font-size="13px">
+<rect x="0.5" y="0.5" width="965" height="528" rx="10" fill="#0d1117" stroke="#30363d"/>
 <text x="24" y="40" fill="#8b949e" xml:space="preserve">                 +**#######*+</text>
 <text x="24" y="55" fill="#8b949e" xml:space="preserve">              +***############*+</text>
 <text x="24" y="70" fill="#8b949e" xml:space="preserve">             ****###############*</text>
@@ -32,24 +32,24 @@
 <text x="24" y="475" fill="#8b949e" xml:space="preserve">+***###****####*#%%%%-*%%%:+@%%%%#.-#**#**###*</text>
 <text x="24" y="490" fill="#8b949e" xml:space="preserve">**###****##########%@ -@%%+:#%%#%-- +**#**####</text>
 <text x="404" y="40" xml:space="preserve"><tspan fill="#58a6ff" font-weight="bold">code91@github</tspan></text>
-<text x="404" y="55" xml:space="preserve"><tspan fill="#30363d">──────────────────────────────────────────</tspan></text>
-<text x="404" y="70" xml:space="preserve"><tspan fill="#ffa657">OS: </tspan><tspan fill="#484f58">.................. </tspan><tspan fill="#c9d1d9">macOS, Omarchy, Kali</tspan></text>
-<text x="404" y="85" xml:space="preserve"><tspan fill="#ffa657">Uptime: </tspan><tspan fill="#484f58">....... </tspan><tspan fill="#c9d1d9">35 years, 6 months, 14 days</tspan></text>
-<text x="404" y="100" xml:space="preserve"><tspan fill="#ffa657">Host: </tspan><tspan fill="#484f58">........................... </tspan><tspan fill="#c9d1d9">Flat Nine</tspan></text>
-<text x="404" y="115" xml:space="preserve"><tspan fill="#ffa657">Kernel: </tspan><tspan fill="#484f58">........ </tspan><tspan fill="#c9d1d9">Founder, AI Infrastructure</tspan></text>
-<text x="404" y="130" xml:space="preserve"><tspan fill="#ffa657">Shell: </tspan><tspan fill="#484f58">.............................. </tspan><tspan fill="#c9d1d9">herdr</tspan></text>
-<text x="404" y="145" xml:space="preserve"><tspan fill="#ffa657">Languages.Programming: </tspan><tspan fill="#484f58">. </tspan><tspan fill="#c9d1d9">Python, Rust, TypeScript, PHP, SQL</tspan></text>
-<text x="404" y="160" xml:space="preserve"><tspan fill="#ffa657">Languages.Real: </tspan><tspan fill="#484f58">.......... </tspan><tspan fill="#c9d1d9">Italian, English</tspan></text>
-<text x="404" y="175" xml:space="preserve"><tspan fill="#ffa657">Instrument: </tspan><tspan fill="#484f58">..................... </tspan><tspan fill="#c9d1d9">Saxophone</tspan></text>
-<text x="404" y="190" xml:space="preserve"><tspan fill="#ffa657">Hobbies: </tspan><tspan fill="#484f58">............................ </tspan><tspan fill="#c9d1d9">Padel</tspan></text>
-<text x="404" y="217" xml:space="preserve"><tspan fill="#30363d">─ </tspan><tspan fill="#3fb950">Contact </tspan><tspan fill="#30363d">───────────────────────────────</tspan></text>
-<text x="404" y="232" xml:space="preserve"><tspan fill="#ffa657">Email: </tspan><tspan fill="#484f58">................... </tspan><tspan fill="#c9d1d9">mike@flatnine.co</tspan></text>
-<text x="404" y="247" xml:space="preserve"><tspan fill="#ffa657">LinkedIn: </tspan><tspan fill="#484f58">................... </tspan><tspan fill="#c9d1d9">in/mikerubini</tspan></text>
-<text x="404" y="262" xml:space="preserve"><tspan fill="#ffa657">Web: </tspan><tspan fill="#484f58">.......................... </tspan><tspan fill="#c9d1d9">flatnine.co</tspan></text>
-<text x="404" y="289" xml:space="preserve"><tspan fill="#30363d">─ </tspan><tspan fill="#3fb950">Running in production </tspan><tspan fill="#30363d">─────────────────</tspan></text>
-<text x="404" y="304" xml:space="preserve"><tspan fill="#ffa657">Agents: </tspan><tspan fill="#484f58">........ </tspan><tspan fill="#c9d1d9">22</tspan><tspan fill="#484f58">  |  </tspan><tspan fill="#ffa657">MCP Tools: </tspan><tspan fill="#484f58">...... </tspan><tspan fill="#c9d1d9">170</tspan></text>
-<text x="404" y="319" xml:space="preserve"><tspan fill="#ffa657">Products: </tspan><tspan fill="#484f58">..... </tspan><tspan fill="#c9d1d9">10+</tspan><tspan fill="#484f58">  |  </tspan><tspan fill="#ffa657">Eval Rules: </tspan><tspan fill="#484f58">...... </tspan><tspan fill="#c9d1d9">40</tspan></text>
-<text x="404" y="346" xml:space="preserve"><tspan fill="#30363d">─ </tspan><tspan fill="#3fb950">GitHub </tspan><tspan fill="#30363d">────────────────────────────────</tspan></text>
-<text x="404" y="361" xml:space="preserve"><tspan fill="#ffa657">Repos: </tspan><tspan fill="#484f58">......... </tspan><tspan fill="#c9d1d9">16</tspan><tspan fill="#484f58">  |  </tspan><tspan fill="#ffa657">Followers: </tspan><tspan fill="#484f58">....... </tspan><tspan fill="#c9d1d9">23</tspan></text>
-<text x="404" y="376" xml:space="preserve"><tspan fill="#ffa657">Commits: </tspan><tspan fill="#484f58">....... </tspan><tspan fill="#c9d1d9">89</tspan><tspan fill="#484f58">  |  </tspan><tspan fill="#ffa657">Since: </tspan><tspan fill="#484f58">......... </tspan><tspan fill="#c9d1d9">2010</tspan></text>
+<text x="404" y="55" xml:space="preserve"><tspan fill="#30363d">────────────────────────────────────────────────────────────────</tspan></text>
+<text x="404" y="70" xml:space="preserve"><tspan fill="#ffa657">OS: </tspan><tspan fill="#484f58">....................................... </tspan><tspan fill="#c9d1d9">macOS, Omarchy, Kali</tspan></text>
+<text x="404" y="85" xml:space="preserve"><tspan fill="#ffa657">Uptime: </tspan><tspan fill="#484f58">............................ </tspan><tspan fill="#c9d1d9">35 years, 6 months, 14 days</tspan></text>
+<text x="404" y="100" xml:space="preserve"><tspan fill="#ffa657">Host: </tspan><tspan fill="#484f58">................................................ </tspan><tspan fill="#c9d1d9">Flat Nine</tspan></text>
+<text x="404" y="115" xml:space="preserve"><tspan fill="#ffa657">Kernel: </tspan><tspan fill="#484f58">............................. </tspan><tspan fill="#c9d1d9">Founder, AI Infrastructure</tspan></text>
+<text x="404" y="130" xml:space="preserve"><tspan fill="#ffa657">Shell: </tspan><tspan fill="#484f58">................................................... </tspan><tspan fill="#c9d1d9">herdr</tspan></text>
+<text x="404" y="145" xml:space="preserve"><tspan fill="#ffa657">Languages.Programming: </tspan><tspan fill="#484f58">. </tspan><tspan fill="#c9d1d9">Python, Rust, TypeScript, PHP, Perl, SQL</tspan></text>
+<text x="404" y="160" xml:space="preserve"><tspan fill="#ffa657">Languages.Real: </tspan><tspan fill="#484f58">............................... </tspan><tspan fill="#c9d1d9">Italian, English</tspan></text>
+<text x="404" y="175" xml:space="preserve"><tspan fill="#ffa657">Instrument: </tspan><tspan fill="#484f58">.......................................... </tspan><tspan fill="#c9d1d9">Saxophone</tspan></text>
+<text x="404" y="190" xml:space="preserve"><tspan fill="#ffa657">Hobbies: </tspan><tspan fill="#484f58">................................................. </tspan><tspan fill="#c9d1d9">Padel</tspan></text>
+<text x="404" y="217" xml:space="preserve"><tspan fill="#30363d">─ </tspan><tspan fill="#3fb950">Contact </tspan><tspan fill="#30363d">──────────────────────────────────────────────────────</tspan></text>
+<text x="404" y="232" xml:space="preserve"><tspan fill="#ffa657">Email: </tspan><tspan fill="#484f58">........................................ </tspan><tspan fill="#c9d1d9">mike@flatnine.co</tspan></text>
+<text x="404" y="247" xml:space="preserve"><tspan fill="#ffa657">LinkedIn: </tspan><tspan fill="#484f58">........................................ </tspan><tspan fill="#c9d1d9">in/mikerubini</tspan></text>
+<text x="404" y="262" xml:space="preserve"><tspan fill="#ffa657">Web: </tspan><tspan fill="#484f58">............................................... </tspan><tspan fill="#c9d1d9">flatnine.co</tspan></text>
+<text x="404" y="289" xml:space="preserve"><tspan fill="#30363d">─ </tspan><tspan fill="#3fb950">Running in production </tspan><tspan fill="#30363d">────────────────────────────────────────</tspan></text>
+<text x="404" y="304" xml:space="preserve"><tspan fill="#ffa657">Agents: </tspan><tspan fill="#484f58">........ </tspan><tspan fill="#c9d1d9">22</tspan><tspan fill="#484f58">  |  </tspan><tspan fill="#ffa657">MCP Tools: </tspan><tspan fill="#484f58">......................... </tspan><tspan fill="#c9d1d9">170</tspan></text>
+<text x="404" y="319" xml:space="preserve"><tspan fill="#ffa657">Products: </tspan><tspan fill="#484f58">..... </tspan><tspan fill="#c9d1d9">10+</tspan><tspan fill="#484f58">  |  </tspan><tspan fill="#ffa657">Eval Rules: </tspan><tspan fill="#484f58">......................... </tspan><tspan fill="#c9d1d9">40</tspan></text>
+<text x="404" y="346" xml:space="preserve"><tspan fill="#30363d">─ </tspan><tspan fill="#3fb950">GitHub </tspan><tspan fill="#30363d">───────────────────────────────────────────────────────</tspan></text>
+<text x="404" y="361" xml:space="preserve"><tspan fill="#ffa657">Repos: </tspan><tspan fill="#484f58">......... </tspan><tspan fill="#c9d1d9">16</tspan><tspan fill="#484f58">  |  </tspan><tspan fill="#ffa657">Followers: </tspan><tspan fill="#484f58">.......................... </tspan><tspan fill="#c9d1d9">23</tspan></text>
+<text x="404" y="376" xml:space="preserve"><tspan fill="#ffa657">Commits: </tspan><tspan fill="#484f58">....... </tspan><tspan fill="#c9d1d9">89</tspan><tspan fill="#484f58">  |  </tspan><tspan fill="#ffa657">Since: </tspan><tspan fill="#484f58">............................ </tspan><tspan fill="#c9d1d9">2010</tspan></text>
 </svg>

@@ -14,8 +14,12 @@ BORN     = date(1991, 5, 14)
 ART_W    = 46
 ART_ASP  = 1.45          # character cell is taller than wide
 RAMP     = " .:-=+*#%@"  # low -> high ink density
-COLW     = 42            # right-column width, in characters
-X_ART, X_COL, Y0, LH, W = 24, 404, 40, 15, 900
+MIN_COLW = 42            # right-column width floor, in characters
+PAIR_L   = 19            # characters reserved for the left half of a two-up row
+SEP      = "  |  "
+CHAR_W   = 8.4           # generous advance width: GitHub may fall back from
+                         # Consolas to a wider mono, and a narrow guess overflows
+X_ART, X_COL, Y0, LH = 24, 404, 40, 15
 SECTION_GAP = 12         # blank space above a named section rule
 
 THEMES = {
@@ -108,7 +112,7 @@ def fields(s):
         ("Host",                  "Flat Nine"),
         ("Kernel",                "Founder, AI Infrastructure"),
         ("Shell",                 "herdr"),
-        ("Languages.Programming", "Python, Rust, TypeScript, PHP, SQL"),
+        ("Languages.Programming", "Python, Rust, TypeScript, PHP, Perl, SQL"),
         ("Languages.Real",        "Italian, English"),
         ("Instrument",            "Saxophone"),
         ("Hobbies",               "Padel"),
@@ -125,21 +129,37 @@ def fields(s):
     ]
 
 
+def line_width(kind, val):
+    """Character width this row wants, before any padding is applied."""
+    if kind == "@":
+        return len(val)
+    if kind == "#":
+        return len(val) + 4 if val else 0
+    if kind == "PAIR":
+        k2, v2 = val[2], val[3]
+        return PAIR_L + len(SEP) + len(k2) + 2 + 1 + len(v2)
+    return len(kind) + 2 + 1 + len(val)
+
+
 def build(theme, art, rows):
     t = THEMES[theme]
+    colw = max([MIN_COLW] + [line_width(k, v) for k, v in rows])
     gaps = sum(1 for k, v in rows if k == "#" and v)
     col_h = LH * (len(rows) + 2) + SECTION_GAP * gaps
     height = Y0 + max(LH * len(art), col_h) + 24
+    width = X_COL + round(colw * CHAR_W) + 24
     esc = lambda x: html.escape(x, quote=False)
+
     svg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" '
-        f'viewBox="0 0 {W} {height}" font-family="Consolas, Menlo, monospace" font-size="13px">',
-        f'<rect x="0.5" y="0.5" width="{W-1}" height="{height-1}" rx="10" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" font-family="Consolas, Menlo, monospace" font-size="13px">',
+        f'<rect x="0.5" y="0.5" width="{width-1}" height="{height-1}" rx="10" '
         f'fill="{t["bg"]}" stroke="{t["stroke"]}"/>',
     ]
     for i, line in enumerate(art):
         svg.append(f'<text x="{X_ART}" y="{Y0 + i*LH}" fill="{t["art"]}" '
                    f'xml:space="preserve">{esc(line)}</text>')
+
     y = Y0
     for kind, val in rows:
         if kind == "#" and val:
@@ -150,27 +170,28 @@ def build(theme, art, rows):
             if val:
                 body = (f'<tspan fill="{t["rule"]}">─ </tspan>'
                         f'<tspan fill="{t["accent"]}">{esc(val)} </tspan>'
-                        f'<tspan fill="{t["rule"]}">{"─" * max(2, COLW - len(val) - 4)}</tspan>')
+                        f'<tspan fill="{t["rule"]}">{"─" * max(2, colw - len(val) - 3)}</tspan>')
             else:
-                body = f'<tspan fill="{t["rule"]}">{"─" * COLW}</tspan>'
+                body = f'<tspan fill="{t["rule"]}">{"─" * colw}</tspan>'
         elif kind == "PAIR":
             k1, v1, k2, v2 = val
-            d1 = "." * max(1, 18 - len(k1) - 2 - len(v1))
-            d2 = "." * max(1, 20 - len(k2) - 2 - len(v2))
+            d1 = "." * max(1, PAIR_L - len(k1) - 2 - 1 - len(v1))
+            d2 = "." * max(1, colw - PAIR_L - len(SEP) - len(k2) - 2 - 1 - len(v2))
             body = (f'<tspan fill="{t["key"]}">{esc(k1)}: </tspan>'
                     f'<tspan fill="{t["dot"]}">{d1} </tspan>'
                     f'<tspan fill="{t["val"]}">{esc(v1)}</tspan>'
-                    f'<tspan fill="{t["dot"]}">  |  </tspan>'
+                    f'<tspan fill="{t["dot"]}">{SEP}</tspan>'
                     f'<tspan fill="{t["key"]}">{esc(k2)}: </tspan>'
                     f'<tspan fill="{t["dot"]}">{d2} </tspan>'
                     f'<tspan fill="{t["val"]}">{esc(v2)}</tspan>')
         else:
-            pad = "." * max(1, COLW - len(kind) - 2 - len(val))
+            pad = "." * max(1, colw - len(kind) - 2 - 1 - len(val))
             body = (f'<tspan fill="{t["key"]}">{esc(kind)}: </tspan>'
                     f'<tspan fill="{t["dot"]}">{pad} </tspan>'
                     f'<tspan fill="{t["val"]}">{esc(val)}</tspan>')
         svg.append(f'<text x="{X_COL}" y="{y}" xml:space="preserve">{body}</text>')
         y += LH
+
     svg.append("</svg>")
     return "\n".join(svg) + "\n"
 

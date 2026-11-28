@@ -22,12 +22,17 @@ jobs:
       - run: python build_card.py
       - name: Commit if the card changed
         run: |
-          if [ -n "$(git status --porcelain -- '*.svg')" ]; then
-            git config user.name  "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -- '*.svg'
-            git commit -m "Refresh profile card"
-            git push
-          else
+          if [ -z "$(git status --porcelain -- '*.svg')" ]; then
             echo "card unchanged"
+            exit 0
           fi
+          # GitHub proxies README images through camo, which caches on the URL.
+          # Without bumping ?v= a redrawn card can stay invisible for hours.
+          v=$(grep -oP 'dark_mode\.svg\?v=\K[0-9]+' README.md | head -1)
+          next=$(( v + 1 ))
+          sed -i "s/_mode\.svg?v=$v/_mode.svg?v=$next/g" README.md
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.svg' README.md
+          git commit -m "Refresh profile card (v$next)"
+          git push
